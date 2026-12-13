@@ -7,7 +7,7 @@ Model building and diagnostics workflow for population PK models run with
 > Simulations Plus. "Monolix" is their trademark; the `mlx` prefix only says that
 > the package works on Monolix files.
 
-Work in progress: version `0.1.1`.
+Work in progress: version `0.1.2`.
 
 ## What it does
 

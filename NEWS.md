@@ -1,4 +1,4 @@
-# mlxflow 0.1.1
+# mlxflow 0.1.2
 
 ## Development
 
