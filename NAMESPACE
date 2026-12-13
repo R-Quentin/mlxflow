@@ -14,6 +14,7 @@ export(clean_cov_labels)
 export(clean_param_labels)
 export(combine_all_plots)
 export(compare_criteria)
+export(compare_fisher_matrices)
 export(compare_models)
 export(compare_obspred_metrics)
 export(compare_two_models)
@@ -33,6 +34,7 @@ export(plot_aipe)
 export(plot_convergence)
 export(plot_convergence_assessment)
 export(plot_covariate_search)
+export(plot_fisher_comparison)
 export(plot_fisher_matrix)
 export(plot_flowchart)
 export(plot_flowchart_combined)
@@ -188,10 +190,14 @@ importFrom(rlang,
   sym
 )
 importFrom(stats,
+  as.formula,
   median,
+  na.omit,
   pchisq,
   pnorm,
+  ppoints,
   qchisq,
+  qnorm,
   quantile,
   sd,
   setNames
@@ -223,6 +229,7 @@ importFrom(tidyr,
 )
 importFrom(utils,
   head,
+  modifyList,
   read.table,
   tail,
   write.table

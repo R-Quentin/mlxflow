@@ -191,3 +191,20 @@ test_that("a stratified model and a model with one error model per route are com
   expect_equal(r$N[r$Model == "Han"], rep(c(5, 7), each = 2)); expect_equal(r$N[r$Model == "delta"], rep(0, 4))
   expect_false(anyNA(r$MPE))
 })
+
+test_that("the Fisher correlation matrices of two models are aligned by parameter name", {
+  a <- fixture("summary_warfarin_example.txt"); b <- fixture("summary_warfarin_final.txt")
+  fc <- compare_fisher_matrices(a, b, labels = c("Base", "Final"))
+  expect_equal(names(fc$data), c("param_row", "param_col", "corr_1", "corr_2", "delta"))
+  expect_true("beta_V_logtWt" %in% fc$params)                              # the covariate effect only the final model has
+  beta <- fc$data[fc$data$param_row == "beta_V_logtWt" | fc$data$param_col == "beta_V_logtWt", ]
+  expect_true(all(is.na(beta$corr_1))); expect_false(anyNA(beta$corr_2)); expect_true(all(is.na(beta$delta)))
+  common <- fc$data[!is.na(fc$data$corr_1) & !is.na(fc$data$corr_2), ]
+  expect_equal(common$delta, round(common$corr_2 - common$corr_1, 4))
+  expect_false(any(fc$data$param_row == fc$data$param_col))                # diagonal excluded
+  expect_equal(fc$eigen$model, c("Base", "Final")); expect_true(all(fc$eigen$ratio > 0))
+  expect_s3_class(plot_fisher_comparison(fc), "patchwork")
+  expect_error(plot_fisher_comparison(fc$data), "compare_fisher_matrices")
+  no_fisher <- read_summary(a, full = FALSE)
+  expect_error(compare_fisher_matrices(no_fisher, b, c("A", "B")), "No Fisher matrix for A")
+})

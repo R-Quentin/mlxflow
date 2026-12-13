@@ -1,5 +1,11 @@
 # mlxflow 0.1.1
 
+## Development
+
+* `compare_fisher_matrices()` and `plot_fisher_comparison()`: the correlation matrices of the estimates of two
+  models aligned by parameter name, their difference and the eigen values ratio. A new section of the
+  comparison report ("Correlation of the estimates") shows the three heatmaps and the largest changes.
+
 First assembly of the package from three scripts (engine, readers/diagnostics, flowcharts).
 
 ## Changes (this round)

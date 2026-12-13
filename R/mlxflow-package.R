@@ -1,7 +1,7 @@
 #' @keywords internal
 "_PACKAGE"
 
-#' @importFrom stats setNames median sd quantile qchisq pchisq pnorm
+#' @importFrom stats setNames median sd quantile qchisq pchisq pnorm as.formula na.omit ppoints qnorm
 #' @importFrom dplyr across all_of any_of arrange as_tibble bind_cols bind_rows case_when coalesce desc distinct ends_with everything filter first group_by if_else lag lead left_join mutate n n_distinct pull recode relocate rename rename_with row_number select slice slice_max slice_min summarise tibble transmute ungroup where
 #' @importFrom tidyr fill pivot_longer
 #' @importFrom purrr compact imap_dfr keep list_rbind map map2 map2_chr map_chr map_dbl map_dfr map_int reduce walk
@@ -16,5 +16,5 @@
 #' @importFrom readr read_csv
 #' @importFrom rlang !! %||% .data := sym
 #' @importFrom igraph ends
-#' @importFrom utils head tail read.table write.table
+#' @importFrom utils head tail read.table write.table modifyList
 NULL

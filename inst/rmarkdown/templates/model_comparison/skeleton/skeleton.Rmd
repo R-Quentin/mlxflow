@@ -162,6 +162,35 @@ save_table(t_params, "parameters")
 t_params
 ```
 
+# Correlation of the estimates 
+
+Correlation matrix of the estimates (Fisher information matrix by stochastic approximation), matched by parameter name; grey cells are parameters that only one of the models has.
+Crosses mark correlations above 0.5 in each model and changes above 0.2 in the difference. An eigen values ratio above 20 in a subtitle points to a poorly identifiable model.
+
+```{r fisher, fig.height=9}
+fc <- safe_run(compare_fisher_matrices(s1, s2, labels = labels), "Fisher information matrix")
+p_fisher <- if (is.null(fc)) NULL else plot_fisher_comparison(fc)
+save_plot(p_fisher, "fisher_matrices", height = 9)
+show_if(p_fisher)
+```
+
+```{r fisher-changes}
+t_fisher <- NULL
+if (!is.null(fc)) {
+  top_changes <- fc$data |>
+    filter(!is.na(delta)) |>
+    arrange(desc(abs(delta))) |>
+    slice_head(n = 10) |>
+    transmute(Pair = paste(param_col, param_row, sep = " / "), corr_1, corr_2, Change = delta)
+  names(top_changes)[2:3] <- labels
+  t_fisher <- top_changes |>
+    kable(booktabs = TRUE, digits = 2, caption = sprintf("Largest changes of correlation (change = %s - %s)", label_2, label_1)) |>
+    kable_styling(full_width = FALSE, font_size = 12, bootstrap_options = c("striped", "hover"))
+  save_table(t_fisher, "fisher_changes")
+}
+show_if(t_fisher)
+```
+
 # Predictive performance 
 
 Both models are shown with their own axes: compare the shapes and the spread, not the scales.
@@ -281,6 +310,7 @@ show_if(p_npde_qq)
 
 ```{r save-results, include=FALSE, eval=SAVE_OUTPUTS}
 saveRDS(list(labels = labels, criteria = crit, parameters = cmp,
+             fisher = if (exists("fc")) fc else NULL,
              metrics = if (exists("metrics_cmp")) metrics_cmp else NULL),
         file.path(output_dir, paste0(prefix, "_comparison.rds")))
 ```
